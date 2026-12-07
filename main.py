@@ -40,6 +40,8 @@ def formula_line() -> str:
 
 def main() -> None:
     line = formula_line()
+    # Determinism self-check: rendering twice must give the same line.
+    assert formula_line() == line, "formula rendering is not deterministic"
     assert line.count("\n") == 0, "the line must be exactly one line"
     assert len(line) > 40, "the line is suspiciously short"
     # All five formula slots must survive in the rendered line.
